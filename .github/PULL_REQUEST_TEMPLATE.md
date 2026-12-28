@@ -9,6 +9,7 @@
 - [ ] 🐛 Bug Fix / Layout Correction
 - [ ] 💡 Tip / Documentation Update
 - [ ] 🎨 Design / Style Enhancement
+- [ ] 🛠 New Community Solution
 
 ## Checklist Before Submitting
 - [ ] **Tested:** I have tested this code and confirmed it renders correctly.
