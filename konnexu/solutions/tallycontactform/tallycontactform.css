@@ -1,0 +1,148 @@
+/*
+ * Konnexu Kippet: Custom Contact Form with Tally
+ * Author: DonnaScriptTechs
+ * Tutorial: https://community.konnexu.com/forum/thread/113/add-a-contact-us-using-tally-forms
+ */
+
+/* ==================================================
+   1. Contact Form Container
+   ================================================== */
+
+.page-content > .safe-html-container:has(
+    iframe[src^="https://tally.so/embed/"]
+) {
+    --tally-paper: #ffffff;
+    --tally-text: #243247;
+    --tally-border: #cbd5e1;
+    --tally-link: #1759b0;
+    --tally-muted-surface: #f1f5f9;
+    --tally-radius: 12px;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 840px;
+    min-width: 0;
+    margin-inline: auto !important;
+    padding: clamp(12px, 3vw, 28px) !important;
+    background: var(--tally-paper) !important;
+    color: var(--tally-text) !important;
+    border: 1px solid var(--tally-border) !important;
+    border-radius: var(--tally-radius) !important;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 10%);
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.dark .page-content > .safe-html-container:has(
+    iframe[src^="https://tally.so/embed/"]
+) {
+    box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+
+/* ==================================================
+   2. Heading and Text
+   ================================================== */
+
+.page-content > .safe-html-container:has(
+    iframe[src^="https://tally.so/embed/"]
+) h1 {
+    color: var(--tally-text) !important;
+    font-size: clamp(1.375rem, 3vw, 1.875rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.35;
+    text-align: center;
+    margin: 0 0 12px !important;
+}
+
+.page-content > .safe-html-container:has(
+    iframe[src^="https://tally.so/embed/"]
+) p {
+    color: var(--tally-text) !important;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   3. Embedded Tally Form
+   ================================================== */
+
+.page-content iframe[src^="https://tally.so/embed/"] {
+    display: block;
+    box-sizing: content-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: var(--tally-paper, #fff) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+
+/* ==================================================
+   4. Alternative Contact Form Link
+   ================================================== */
+
+.page-content > .safe-html-container:has(
+    iframe[src^="https://tally.so/embed/"]
+) p:has(a[href^="https://tally.so/r/"]) {
+    box-sizing: border-box;
+    margin: 16px 0 0 !important;
+    padding: clamp(12px, 2vw, 18px) !important;
+    background: var(--tally-muted-surface) !important;
+    color: var(--tally-text) !important;
+    border: 1px solid var(--tally-border);
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.page-content:has(iframe[src^="https://tally.so/embed/"])
+a[href^="https://tally.so/r/"] {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 4px auto 0;
+    color: var(--tally-link, #1759b0) !important;
+    font-weight: 700;
+    text-decoration: underline !important;
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.page-content:has(iframe[src^="https://tally.so/embed/"])
+a[href^="https://tally.so/r/"]:hover {
+    text-decoration-thickness: 3px !important;
+}
+
+
+/* ==================================================
+   5. Keyboard Accessibility
+   ================================================== */
+
+.page-content iframe[src^="https://tally.so/embed/"]:focus-visible,
+.page-content:has(iframe[src^="https://tally.so/embed/"])
+a[href^="https://tally.so/r/"]:focus-visible {
+    outline: 3px solid var(--tally-link, #1759b0) !important;
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   6. Forced Colors Support
+   ================================================== */
+
+@media (forced-colors: active) {
+    .page-content iframe[src^="https://tally.so/embed/"] {
+        outline: 1px solid CanvasText;
+    }
+
+    .page-content iframe[src^="https://tally.so/embed/"]:focus-visible,
+    .page-content:has(iframe[src^="https://tally.so/embed/"])
+    a[href^="https://tally.so/r/"]:focus-visible {
+        outline: 3px solid Highlight !important;
+    }
+}
