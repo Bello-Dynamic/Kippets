@@ -1,0 +1,221 @@
+<!--
+    Konnexu Kippet
+    Customization: Collapsible Category Navigation
+    Author: DonnaScriptTechs
+    Version: 1.0
+    Community Tutorial: [COMMUNITY TUTORIAL URL]
+
+    Adds collapsible category navigation to Blogs,
+    Photos, Videos and Forums.
+
+    Supports multiple parent categories and subcategories,
+    automatic active category expansion, and light and
+    dark mode compatibility.
+-->
+
+<script>
+  (function () {
+    'use strict';
+
+    if (window.konnexuCategoryNavigationKippet) return;
+    window.konnexuCategoryNavigationKippet = true;
+
+    const navSelector =
+            'aside .menu-wrapper nav';
+
+    const toggleClass =
+            'kippet-category-toggle';
+
+    const groupClass =
+            'kippet-category-group';
+
+    const style = document.createElement('style');
+
+    style.textContent = `
+        .kippet-category-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 44px;
+            min-height: 44px;
+            padding: 0;
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .kippet-category-toggle:hover {
+            background: rgba(128, 128, 128, 0.12);
+        }
+
+        .kippet-category-toggle:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -3px;
+        }
+
+        .kippet-category-toggle svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.2s ease;
+        }
+
+        .kippet-category-toggle[aria-expanded="true"] svg {
+            transform: rotate(90deg);
+        }
+
+        .kippet-category-group[hidden] {
+            display: none !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .kippet-category-toggle svg {
+                transition: none !important;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    let groupCount = 0;
+
+    function updateCategories() {
+      document.querySelectorAll(navSelector).forEach(function (nav) {
+
+        Array.from(nav.children).forEach(function (item) {
+
+          const parent = item.querySelector(
+                  ':scope > div[role="button"]'
+          );
+
+          const groups = Array.from(
+                  item.querySelectorAll(
+                          ':scope > div.pl-6.w-full'
+                  )
+          );
+
+          if (!parent || !groups.length) return;
+
+          const link = parent.querySelector(
+                  'a[href*="/category/"], a[href^="/forum/"]'
+          );
+
+          if (!link) return;
+
+          const existingToggle = item.querySelector(
+                  ':scope > .' + toggleClass +
+                  ', :scope > div > .' + toggleClass
+          );
+
+          if (existingToggle) return;
+
+          const categoryName = link.textContent.trim();
+
+          const activeChild = groups.some(function (group) {
+            return Array.from(
+                    group.querySelectorAll('a[href]')
+            ).some(function (childLink) {
+              return childLink.pathname ===
+                      window.location.pathname;
+            });
+          });
+
+          const activeParent =
+                  link.pathname === window.location.pathname;
+
+          const expanded = activeChild || activeParent;
+
+          const groupIds = [];
+
+          groups.forEach(function (group) {
+            groupCount += 1;
+
+            group.id = 'kippet-category-group-' + groupCount;
+            group.classList.add(groupClass);
+
+            groupIds.push(group.id);
+          });
+
+          const toggle = document.createElement('button');
+
+          toggle.type = 'button';
+          toggle.className = toggleClass + ' text-secondary-color';
+
+          toggle.setAttribute(
+                  'aria-controls',
+                  groupIds.join(' ')
+          );
+
+          toggle.innerHTML =
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>';
+
+          function setExpanded(isExpanded) {
+            toggle.setAttribute(
+                    'aria-expanded',
+                    String(isExpanded)
+            );
+
+            toggle.setAttribute(
+                    'aria-label',
+                    (isExpanded ? 'Collapse ' : 'Expand ') +
+                    categoryName + ' subcategories'
+            );
+
+            groups.forEach(function (group) {
+              group.hidden = !isExpanded;
+            });
+          }
+
+          toggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+
+            setExpanded(
+                    toggle.getAttribute('aria-expanded') !== 'true'
+            );
+          });
+
+          const row = document.createElement('div');
+
+          row.style.display = 'flex';
+          row.style.alignItems = 'center';
+          row.style.width = '100%';
+
+          item.insertBefore(row, parent);
+
+          parent.style.flex = '1';
+          parent.style.minWidth = '0';
+
+          row.appendChild(parent);
+          row.appendChild(toggle);
+
+          setExpanded(expanded);
+        });
+      });
+    }
+
+    let updatePending = false;
+
+    function scheduleUpdate() {
+      if (updatePending) return;
+
+      updatePending = true;
+
+      window.requestAnimationFrame(function () {
+        updatePending = false;
+        updateCategories();
+      });
+    }
+
+    window.addEventListener('pageshow', scheduleUpdate);
+    window.addEventListener('popstate', scheduleUpdate);
+
+    const observer = new MutationObserver(scheduleUpdate);
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true
+    });
+
+    updateCategories();
+  })();
+</script>
