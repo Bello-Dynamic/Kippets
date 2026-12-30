@@ -1,0 +1,108 @@
+<!--
+    Konnexu Kippet
+    Customization: Back to Top Button - Temporary Fix
+    Author: DonnaScriptTechs
+    Version: 1.0
+    Community Tutorial: [COMMUNITY TUTORIAL URL]
+
+    Temporary workaround for pages where the native
+    Back to Top button is missing.
+
+    Remove after the official Konnexu fix is released.
+-->
+
+<script>
+    (function () {
+        'use strict';
+
+        if (window.konnexuBackToTopKippet) return;
+        window.konnexuBackToTopKippet = true;
+
+        const threshold = 300;
+        const fallbackId = 'kippet-back-to-top';
+        const nativeSelector =
+            'button:not(#kippet-back-to-top):has(> i.ico-goup)';
+
+        const button = document.createElement('button');
+
+        button.id = fallbackId;
+        button.type = 'button';
+        button.className = 'align-middle select-none font-sans text-center disabled:opacity-50 disabled:shadow-none disabled:pointer-events-none text-xs border border-gray-900 focus:ring active:opacity-[0.85] flex items-center justify-center normal-case font-normal border-none duration-500 focus:ring-transparent !opacity-100 bg-buttonPrimaryBgOpacity80 hover:bg-buttonPrimaryBg text-buttonPrimaryText hover:text-buttonPrimaryText fixed bottom-6 right-6 p-4 rounded-full shadow-lg opacity-70 hover:opacity-90 transition z-20';
+
+        button.setAttribute('aria-label', 'Back to top');
+        button.title = 'Back to top';
+        button.innerHTML = '<i class="ico ico-goup !m-0 -mt-0.5 mr-2" aria-hidden="true"></i><span></span>';
+        button.style.display = 'none';
+
+        const style = document.createElement('style');
+
+        style.textContent = `
+        #kippet-back-to-top:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -5px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #kippet-back-to-top {
+                transition: none !important;
+            }
+        }
+    `;
+
+        document.head.appendChild(style);
+        document.body.appendChild(button);
+
+        function updateButton() {
+            const nativeButton = document.querySelector(nativeSelector);
+
+            const showFallback =
+                !nativeButton && window.scrollY > threshold;
+
+            const display = showFallback ? 'flex' : 'none';
+
+            if (button.style.display !== display) {
+                button.style.display = display;
+            }
+        }
+
+        button.addEventListener('click', function () {
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            window.scrollTo({
+                top: 0,
+                behavior: reducedMotion ? 'instant' : 'smooth'
+            });
+        });
+
+        let updatePending = false;
+
+        function scheduleUpdate() {
+            if (updatePending) return;
+
+            updatePending = true;
+
+            window.requestAnimationFrame(function () {
+                updatePending = false;
+                updateButton();
+            });
+        }
+
+        window.addEventListener('scroll', scheduleUpdate, {
+            passive: true
+        });
+
+        window.addEventListener('pageshow', scheduleUpdate);
+        window.addEventListener('popstate', scheduleUpdate);
+
+        const observer = new MutationObserver(scheduleUpdate);
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        updateButton();
+    })();
+</script>
