@@ -15,6 +15,7 @@
 - [ ] **Tested:** I have tested this code and confirmed it renders correctly.
 - [ ] **No Proprietary Code:** This submission does not contain confidential code from my private projects.
 - [ ] **Clean Code:** My CSS/HTML is clean, formatted, and includes comments where necessary.
+- [ ] **AI Disclosure:** I have disclosed any AI assistance used in preparing this contribution, if applicable.
 
 ## Contribution Agreement
 By submitting this Pull Request, I confirm that:

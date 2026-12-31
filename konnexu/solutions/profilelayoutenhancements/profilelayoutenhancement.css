@@ -1,0 +1,756 @@
+/*
+    Konnexu Kippet
+    Customization: Profile Layout Enhancement
+    Author: DonnaScriptTechs
+    AI Assistance: ChatGPT
+    Version: 1.0
+    Community Tutorial: [COMMUNITY TUTORIAL URL]
+
+    Responsive profile hero, identity, action buttons and navigation.
+    Replace previous profile layout customizations before installing.
+    Uses native theme colors in light and dark modes.
+    CSS-generated upload labels are English-only and cannot repair
+    native keyboard activation or accessible names.
+*/
+
+/* =========================================================
+   OPTIONAL CUSTOMIZATION - START HERE
+   =========================================================
+   Happy with the default appearance? Leave everything as it is.
+   To change an option, copy the complete example line and replace the matching active line
+   directly below its comment. Keep only one active line per option.
+   You do not need to edit anything else in this stylesheet.
+   ========================================================= */
+.max-w-screen-xl:has(> .card-secondary > .card-image):has(> .card-secondary > div .profile-image):has(> .card-secondary > .icons) {
+    /* Internal content width - leave unchanged */
+    --kp-content-width: 1280px;
+    /* HERO COVER WIDTH
+       Wide cover (default)
+       --kp-cover-width: 100%;
+       
+       Cover aligned with the content below
+       --kp-cover-width: var(--kp-content-width);
+     */
+    --kp-cover-width: 100%;
+    /* Avatar shape follows the site theme or the separate avatar Kippet. */
+    /* HERO COVER HEIGHT
+       Standard responsive height (default)
+       --kp-cover-height: clamp(200px, 25vw, 360px);
+       
+       Shorter responsive cover
+       --kp-cover-height: clamp(160px, 20vw, 280px);
+       
+       Taller responsive cover
+       --kp-cover-height: clamp(240px, 30vw, 440px);
+     */
+    --kp-cover-height: clamp(200px, 25vw, 360px);
+    /* HERO COVER CORNERS
+       Rounded corners (default)
+       --kp-cover-radius: 8px;
+       
+       Square corners
+       --kp-cover-radius: 0;
+     */
+    --kp-cover-radius: 8px;
+    /* Layout alignment — leave unchanged. */
+    --kp-content-end-inset: 1rem;
+}
+
+/* Desktop: independent hero, aligned identity and navigation. */
+@media (min-width: 1024px) {
+    .max-w-screen-xl:has(> .card-secondary > .card-image):has(> .card-secondary > div .profile-image):has(> .card-secondary > .icons) {
+        max-width: 100% !important;
+        padding-inline: clamp(10px, 2vw, 24px);
+        box-sizing: border-box;
+    }
+
+    .max-w-screen-xl:has(> .card-secondary > .card-image):has(> .card-secondary > div .profile-image):has(> .card-secondary > .icons) > .max-w-screen-xl {
+        width: 100% !important;
+        max-width: var(--kp-content-width) !important;
+        padding-inline: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) {
+        display: grid !important;
+        align-items: center;
+        row-gap: 8px;
+        padding: 0 !important;
+        margin-bottom: 0 !important;
+        min-width: 0;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image,
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > div:has(> div > .profile-image),
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > div > div:has(> .profile-image),
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .profile-image {
+        display: contents !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > :is(img, .bg-gradient-to-b) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-self: center;
+        width: 100% !important;
+        max-width: var(--kp-cover-width) !important;
+        min-width: 0;
+        height: var(--kp-cover-height) !important;
+        padding: 0 !important;
+        object-fit: cover;
+        object-position: center;
+        border-radius: var(--kp-cover-radius) !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .profile-image > :is(span, a):has(.avatar) {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        align-self: center;
+        margin: 0;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .profile-image .avatar {
+        width: 96px !important;
+        height: 96px !important;
+        object-fit: cover;
+        box-sizing: border-box;
+        transform: none !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .profile-image div.avatar {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .profile-image div.avatar > span {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100%;
+        height: 100%;
+        line-height: 1 !important;
+        font-size: 48px !important;
+        transform: translateY(3px);
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) {
+        grid-column: 3;
+        grid-row: 2;
+        min-width: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div {
+        margin: 0 !important;
+        padding: 4px 0 !important;
+        border: 0 !important;
+        flex-wrap: wrap;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div > .card-secondary {
+        display: none !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div > p {
+        color: var(--text-default) !important;
+        overflow-wrap: anywhere;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image div.order-2 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image div.order-2 > div.flex {
+        position: relative !important;
+        inset: auto !important;
+        width: auto !important;
+        gap: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image div.order-2 > div.absolute:has(.ico-gear-o) {
+        position: relative !important;
+        inset: auto !important;
+        order: 2;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image div.order-2 > div.absolute:has(.ico-gear-o) > div {
+        margin: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image button:has(> .ico-gear-o) {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px !important;
+        height: 36px !important;
+        min-height: 36px;
+        background: var(--button-primary-bg-opacity-80) !important;
+        color: var(--button-primary-text) !important;
+        border: none !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image button:has(> .ico-gear-o) > .ico-gear-o {
+        color: inherit !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image button:has(> .ico-gear-o):hover {
+        background: var(--button-primary-bg) !important;
+        color: var(--button-primary-text) !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) > .card-image > div.relative:has(> div > p),
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div,
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div > div:has(> button) {
+        display: contents !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) p {
+        margin: 0;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div > div > button {
+        min-height: 44px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label:is([for="bg-upload"], [for="avatar-upload"]) {
+        grid-row: 3;
+        position: relative !important;
+        inset: auto !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: auto !important;
+        height: auto !important;
+        min-height: 44px;
+        max-width: 100%;
+        padding: 8px 12px;
+        justify-self: start;
+        border: 1px solid var(--text-muted) !important;
+        border-radius: 4px !important;
+        background: var(--surface-muted) !important;
+        color: var(--text-default) !important;
+        font-size: 14px;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label:is([for="bg-upload"], [for="avatar-upload"]) .ico-camera {
+        display: none !important;
+    }
+
+    /* Visual upload labels retain the original native file inputs. */
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label[for="avatar-upload"]::after {
+        content: "Change Avatar";
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label[for="bg-upload"]::after {
+        content: "Change Cover";
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label:is([for="bg-upload"], [for="avatar-upload"]):hover {
+        background: var(--bg-surface) !important;
+        text-decoration: underline;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .icons {
+        grid-column: 2 / -2;
+        margin: 0 !important;
+        background: transparent !important;
+        border-bottom: 1px solid var(--text-muted);
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .icons button {
+        background: transparent !important;
+        border-right: none !important;
+        border-bottom: 3px solid transparent;
+        color: var(--text-default) !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .icons button.text-buttonPrimaryBg {
+        border-bottom-color: var(--button-primary-bg);
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .icons button:hover {
+        background: var(--button-primary-bg-opacity-10) !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) button:focus-visible, .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label:focus-visible {
+        outline: 2px solid var(--text-default);
+        outline-offset: -2px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) {
+        --kp-gutter: max(0px, calc((100% - var(--kp-content-width)) / 2));
+        grid-template-columns: var(--kp-gutter) 104px minmax(0, 1fr) calc(var(--kp-gutter) + var(--kp-content-end-inset));
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]):has(label[for="avatar-upload"]) {
+        grid-template-columns: var(--kp-gutter) 104px minmax(0, 1fr) repeat(3, max-content) calc(var(--kp-gutter) + var(--kp-content-end-inset));
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) .profile-image > :is(span, a):has(.avatar) {
+        grid-row: 2;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) p {
+        grid-column: 3;
+        grid-row: 2;
+        margin-inline-end: 8px;
+        min-width: 0;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div > div > button {
+        grid-column: 4;
+        grid-row: 2;
+        margin-inline-end: 8px;
+        justify-self: end;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label[for="avatar-upload"] {
+        grid-column: 5;
+        grid-row: 2;
+        margin-inline-end: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label[for="bg-upload"] {
+        grid-column: 6;
+        grid-row: 2;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .icons {
+        grid-row: 3;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) + .max-w-screen-xl > .flex.mt-4 {
+        margin-top: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .card-image button:has(> .ico-gear-o) {
+        border-radius: 4px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) {
+        isolation: isolate;
+    }
+
+    /* Decorative identity tint; does not dim text or controls. */
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons)::before {
+        content: "";
+        grid-column: 2 / -2;
+        grid-row: 2;
+        align-self: stretch;
+        min-height: 112px;
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--text-default) 6%, transparent);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) .profile-image > :is(span, a):has(.avatar) {
+        margin-inline-start: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div {
+        padding-inline-end: 8px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) label[for="bg-upload"] {
+        margin-inline-end: 8px;
+    }
+}
+
+/* Mobile and tablet: compact profile layout and owner controls. */
+@media (max-width: 1023px) {
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) {
+        display: grid !important;
+        grid-template-rows: auto auto auto;
+        align-items: center;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image {
+        display: contents !important;
+    }
+
+    .card-secondary:has(> div .profile-image):has(> .icons) > .card-image > img,
+.card-secondary:has(> div .profile-image):has(> .icons) > .card-image > .bg-gradient-to-b {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .card-secondary:has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0 !important;
+        padding: 8px !important;
+    }
+
+    .card-secondary:has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div {
+        margin: 0 !important;
+        padding: 8px !important;
+        border: 0 !important;
+    }
+
+    .card-secondary:has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div > .card-secondary {
+        display: none !important;
+    }
+
+    .card-secondary:has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div > p {
+        color: inherit !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) > div:has(.profile-image) {
+        grid-column: 1;
+        grid-row: 2;
+        position: relative !important;
+        inset: auto !important;
+        margin: 0 !important;
+        width: auto !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .profile-image {
+        width: 96px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .profile-image .avatar {
+        width: 96px !important;
+        height: 96px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image) > .icons {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        margin-top: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > img,
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > .bg-gradient-to-b {
+        padding: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .profile-image div.avatar {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .profile-image div.avatar > span {
+        font-size: 48px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) > div:has(.profile-image) > div {
+        padding: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div {
+        flex-wrap: wrap;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image div.order-2 {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image div.order-2 > div.flex {
+        position: relative !important;
+        inset: auto !important;
+        width: auto !important;
+        gap: 8px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image div.order-2 > div.absolute:has(.ico-gear-o) {
+        position: relative !important;
+        inset: auto !important;
+        order: 2;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image div.order-2 > div.absolute:has(.ico-gear-o) > div {
+        margin: 0 !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image button:has(> .ico-gear-o) {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .profile-image div.avatar > span {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100%;
+        height: 100%;
+        line-height: 1 !important;
+        transform: translateY(3px);
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image button:has(> .ico-gear-o) {
+        width: 44px !important;
+        height: 36px !important;
+        min-height: 36px;
+        background: var(--button-primary-bg-opacity-80) !important;
+        color: var(--button-primary-text) !important;
+        border: none !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image button:has(> .ico-gear-o) > .ico-gear-o {
+        color: inherit !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image button:has(> .ico-gear-o):hover {
+        background: var(--button-primary-bg) !important;
+        color: var(--button-primary-text) !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) .card-image button:has(> .ico-gear-o):focus-visible {
+        outline: 2px solid var(--button-primary-bg);
+        outline-offset: 2px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image) > .icons {
+        border-top: 1px solid var(--button-primary-bg-opacity-20);
+    }
+
+    .max-w-screen-xl:has(> .card-secondary > .card-image):has(> .card-secondary > div .profile-image):has(> .card-secondary > .icons) {
+        max-width: 100% !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) {
+        box-sizing: border-box;
+        min-width: 0;
+        padding-inline: 0 !important;
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > img,
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > .bg-gradient-to-b {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0;
+        height: clamp(200px, 25vw, 360px) !important;
+        box-sizing: border-box;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .max-w-screen-xl:has(> .card-secondary > .card-image):has(> .card-secondary > div .profile-image):has(> .card-secondary > .icons) {
+        box-sizing: border-box;
+        padding-inline: clamp(10px, 2vw, 24px);
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) {
+        padding: 4px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > div.relative:has(> div > p) > div {
+        padding: 4px 8px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> .icons) > div:has(.profile-image) {
+        padding: 8px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto auto auto auto;
+        gap: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > div:has(> div > .profile-image),
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > div > div:has(> .profile-image),
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) .profile-image,
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > .card-image > div.relative:has(> div > p),
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div,
+.card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div > div:has(> button) {
+        display: contents !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) .profile-image > :is(span, a):has(.avatar) {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: center;
+        align-self: center;
+        margin: 4px 0;
+        position: relative !important;
+        inset: auto !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div > p {
+        grid-column: 2 / -1;
+        grid-row: 2;
+        margin: 0;
+        color: var(--text-default) !important;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > .card-image > div.relative:has(> div > p) > div > div > button {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: stretch;
+        align-self: stretch;
+        min-height: 44px;
+        min-width: 0;
+        margin-inline-start: 8px;
+        padding-inline: 4px !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label:is([for="bg-upload"], [for="avatar-upload"]) {
+        grid-row: 3;
+        position: relative !important;
+        inset: auto !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: auto !important;
+        height: auto !important;
+        min-height: 44px;
+        max-width: 100%;
+        padding: 8px 4px;
+        justify-self: stretch;
+        border: 1px solid var(--text-muted) !important;
+        border-radius: 4px !important;
+        background: var(--surface-muted) !important;
+        color: var(--text-default) !important;
+        font-size: 14px;
+        cursor: pointer;
+        box-sizing: border-box;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label[for="avatar-upload"] {
+        grid-column: 2;
+        grid-row: 3;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label[for="bg-upload"] {
+        grid-column: 3;
+        grid-row: 3;
+        margin-inline-end: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label:is([for="bg-upload"], [for="avatar-upload"]) .ico-camera {
+        display: none !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label[for="avatar-upload"]::after {
+        content: "Change Avatar";
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label[for="bg-upload"]::after {
+        content: "Change Cover";
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label:is([for="bg-upload"], [for="avatar-upload"]):hover {
+        background: var(--bg-surface) !important;
+        text-decoration: underline;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) button:focus-visible, .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) label:focus-visible {
+        outline: 2px solid var(--text-default);
+        outline-offset: -2px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"]) > .icons {
+        grid-column: 1 / -1;
+        grid-row: 4;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .card-image > :is(img, .bg-gradient-to-b) {
+        height: var(--kp-cover-height) !important;
+        border-radius: var(--kp-cover-radius) !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) > .icons {
+        overflow-x: auto;
+        min-width: 0;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons) {
+        isolation: isolate;
+    }
+
+    /* Decorative identity tint; does not dim text or controls. */
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons)::before {
+        content: "";
+        grid-column: 1 / -1;
+        grid-row: 2;
+        align-self: stretch;
+        background: color-mix(in srgb, var(--text-default) 6%, transparent);
+        border-radius: 8px;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):has(> .card-image > label[for="bg-upload"])::before {
+        grid-row: 2 / 4;
+    }
+
+    /* Member profiles: keep management controls beside the name and
+       allow social actions to wrap across the full width. */
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto auto auto;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) > .card-image > div.relative:has(> div > p),
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) > .card-image > div.relative:has(> div > p) > div,
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) .card-image div.order-2 {
+        display: contents !important;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) > .card-image > div.relative:has(> div > p) > div > p {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+        color: var(--text-default) !important;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) .card-image div.order-2 > div.absolute:has(.ico-gear-o) {
+        grid-column: 3;
+        grid-row: 2;
+        align-self: center;
+        justify-self: end;
+        margin-inline-end: 8px;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) .card-image div.order-2 > div.flex {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        display: flex !important;
+        flex-wrap: wrap;
+        justify-content: center !important;
+        padding: 0 8px 8px;
+        min-width: 0;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"])) > .icons {
+        grid-row: 4;
+    }
+
+    .card-secondary:has(> .card-image):has(> div .profile-image):has(> .icons):not(:has(> .card-image > label[for="bg-upload"]))::before {
+        grid-row: 2 / 4;
+    }
+
+}
