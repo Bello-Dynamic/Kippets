@@ -10,6 +10,16 @@ By contributing your code (including but not limited to CSS, HTML blocks, tips, 
 2. **Original Work:** You certify that you wrote the code yourself, or have the legal right to submit it under the MIT License.
 3. **No Royalties:** You grant us and all users of this repository a perpetual, worldwide, non-exclusive, no-charge, royalty-free license to use, modify, and distribute your contribution.
 
+## AI-Assisted Contributions
+
+AI-assisted contributions are welcome. Contributors must disclose the use of AI tools when submitting a Kippet, including the name of the tool used, in the Kippet's documentation header.
+
+Example:
+
+`AI Assistance: ChatGPT`
+
+Contributors remain responsible for reviewing, understanding, and testing their submitted code, regardless of how it was developed. All contributions must meet our existing quality, accessibility, compatibility, and licensing requirements.
+
 ## How to Submit a Contribution
 
 1. Fork the repository.
